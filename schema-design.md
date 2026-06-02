@@ -64,7 +64,7 @@
 }
 
 ---
-### Collection: filedUpload
+**### Collection: filedUpload**
 {
   "_id": "ObjectId('64file789xyz')",
   "uploadedBy": "patient_102",
