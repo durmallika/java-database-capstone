@@ -43,44 +43,70 @@
 - payment_method: VARCHAR(50), Not Null
 
 
------------------------------------------------------------------------------------------------------------------------
+--Section-Two----
+
 ## MongoDB Collection Design
 
-### Collection: prescriptions
+### Overview
+This document describes the MongoDB collection design for the Smart Clinic Management System.
+
+The schema includes collections for:
+
+- Prescriptions
+- Feedback
+- Logs## MongoDB Collection Design
+- Messages
+
+
+[MongoDB collections use flexible JSON-like document structures and support nested objects and arrays where appropriate.]
+
+---
+
+## Collection: prescriptions
 
 ```json
 {
-  "_id": "ObjectId('64abc123456')",
-  "patientName": "John Smith",
-  "appointmentId": 51,
-  "medication": "Paracetamol",
-  "dosage": "500mg",
-  "doctorNotes": "Take 1 tablet every 6 hours.",
-  "refillCount": 2,
-  "pharmacy": {
-    "name": "Walgreens SF",
-    "location": "Market Street"
-  }
+"_id": "ObjectId('6658b454e9f12c001ab34567')",
+"appointmentId": 23,
+"patient": {
+"patientId": 105,
+"fullName": "Bob Fay",
+"dateOfBirth": "1992-04-12"
+},
+"doctor": {
+"doctorId": 12,
+"fullName": "Dr. Sarah Wilson",
+"specialization": "General Medicine"
+},
+"medications": [
+{
+"medication": "Tylenol",
+"dosage": "300mg",
+"frequency": "Every 8 hours",
+"durationDays": 5,
+"refillCount": 1
+},
+{
+"medication": "Vitamin C",
+"dosage": "500mg",
+"frequency": "Once Daily",
+"durationDays": 14,
+"refillCount": 0
 }
+],
+"doctorsNotes": "Take medications after meals.",
+"pharmacy": {
+"name": "CVS Pharmacy",
+"location": "East Avenue",
+"contactNumber": "+1-555-223-8899"
+},
+"status": "Active",
+"createdAt": "2026-05-16T10:45:00Z",
+"updatedAt": "2026-05-16T11:15:00Z"
+}
+```
 
 ---
-**### Collection: filedUpload**
-{
-  "_id": "ObjectId('64file789xyz')",
-  "uploadedBy": "patient_102",
-  "relatedTo": {
-    "type": "appointment",
-    "id": 51
-  },
-  "fileName": "someRANDOMNAME.png",
-  "fileType": "image/png",
-  "uploadDate": "2025-06-04T09:00:00Z",
-  "url": "https://someS3bucket/someRANDOMNAME.png",
-  "description": "Chest X-ray for follow-up consultation",
-  "tags": ["xray", "diagnostic", "chest"]
-}
-
-
 
 ## Collection: feedback
 
@@ -171,6 +197,26 @@
 }
 ```
 
+### Collection: filedUpload
+
+```json
+{
+  "_id": "ObjectId('64file789xyz')",
+  "uploadedBy": "patient_102",
+  "relatedTo": {
+    "type": "appointment",
+    "id": 51
+  },
+  "fileName": "someRANDOMNAME.png",
+  "fileType": "image/png",
+  "uploadDate": "2025-06-04T09:00:00Z",
+  "url": "https://someS3bucket/someRANDOMNAME.png",
+  "description": "Chest X-ray for follow-up consultation",
+  "tags": ["xray", "diagnostic", "chest"]
+}
+```
+
+
 
 ---
 
@@ -182,5 +228,9 @@
 | messages | doctors, patients, admin users |
 | feedback | appointments, patients, doctors |
 | logs | admin users, doctors, patients |
+
+---
+----------------------------------
+
 
 
