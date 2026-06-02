@@ -63,68 +63,8 @@
   }
 }
 
-
-### Collection: messages
-
-```json
-{
-  "_id": "ObjectId('64def456789')",
-  "senderId": "patient_102",
-  "receiverId": "doctor_45",
-  "timestamp": "2025-06-05T14:30:00Z",
-  "message": "Hello Doctor, I have a question about my prescription.",
-  "attachments": [
-    {
-      "fileName": "blood_test_results.pdf",
-      "fileType": "application/pdf",
-      "url": "https://clinic-files.s3.amazonaws.com/blood_test_results.pdf"
-    }
-  ],
-  "read": false,
-  "tags": ["prescription", "follow-up"],
-  "metadata": {
-    "urgent": true,
-    "language": "en"
-  }
-}
-
-
-### Collection: feedback
-
-```json
-{
-  "_id": "ObjectId('64fedc987654')",
-  "patientId": "patient_102",
-  "doctorId": "doctor_45",
-  "appointmentId": 51,
-  "rating": 4.5,
-  "comments": "The doctor was very attentive and helpful.",
-  "tags": ["professional", "friendly"],
-  "submittedAt": "2025-06-05T16:45:00Z",
-  "anonymous": false
-}
-
-
-### Collection: logs
-
-```json
-{
-  "_id": "ObjectId('64log123abc')",
-  "userId": "admin_1",
-  "action": "UPDATE_PATIENT_RECORD",
-  "timestamp": "2025-06-05T10:15:00Z",
-  "details": {
-    "patientId": "patient_102",
-    "fieldsChanged": ["email", "phone"]
-  },
-  "ipAddress": "xxx.xxx.x.xx",
-  "device": "Chrome"
-}
-
-
+---
 ### Collection: filedUpload
-
-```json
 {
   "_id": "ObjectId('64file789xyz')",
   "uploadedBy": "patient_102",
@@ -142,15 +82,105 @@
 
 
 
+## Collection: feedback
+
+```json
+{
+"_id": "ObjectId('6658b454e9f12c001ab35111')",
+"appointmentId": 23,
+"patient": {
+"patientId": 105,
+"fullName": "Bob Fay"
+},
+"doctor": {
+"doctorId": 12,
+"fullName": "Dr. Sarah Wilson"
+},
+"ratings": {
+"overall": 5,
+"communication": 5,
+"cleanliness": 4,
+"waitTime": 3
+},
+"comments": "Doctor was very professional and helpful.",
+"wouldRecommend": true,
+"submittedAt": "2026-05-16T14:30:00Z",
+"status": "Published"
+}
+```
+
+---
+
+## Collection: logs
+
+```json
+{
+"_id": "ObjectId('6658b454e9f12c001ab35999')",
+"eventType": "LOGIN",
+"severity": "INFO",
+"user": {
+"userId": 1,
+"role": "Admin",
+"name": "System Administrator"
+},
+"activity": {
+"action": "User Login",
+"description": "Admin user logged into the dashboard successfully."
+},
+"request": {
+"ipAddress": "192.168.1.20",
+"device": "Chrome Browser",
+"operatingSystem": "Windows 11"
+},
+"status": "Success",
+"createdAt": "2026-05-16T15:10:00Z"
+}
+```
+
+---
+
+## Collection: messages
+
+```json
+{
+"_id": "ObjectId('6658b454e9f12c001ab34991')",
+"conversationId": "CONV-1001",
+"sender": {
+"userId": 12,
+"role": "Doctor",
+"name": "Dr. Sarah Wilson"
+},
+"receiver": {
+"userId": 105,
+"role": "Patient",
+"name": "Bob Fay"
+},
+"message": {
+"text": "Please remember to take your medication twice daily.",
+"attachments": [
+{
+"fileName": "prescription.pdf",
+"fileUrl": "/uploads/prescription.pdf",
+"fileType": "application/pdf"
+}
+]
+},
+"isRead": true,
+"readAt": "2026-05-16T13:00:00Z",
+"sentAt": "2026-05-16T12:55:00Z"
+}
+```
 
 
+---
 
+# Collection Relationships Summary
 
-
-
-
-
-
-
+| Collection | Related Entities |
+|---|---|
+| prescriptions | appointments, patients, doctors |
+| messages | doctors, patients, admin users |
+| feedback | appointments, patients, doctors |
+| logs | admin users, doctors, patients |
 
 
