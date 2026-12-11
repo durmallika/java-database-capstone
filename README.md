@@ -175,7 +175,7 @@ src/main/resources/application.properties
 Example configuration:
 
 properties
-# MySQL Configuration
+## MySQL Configuration
 spring.datasource.url=jdbc:mysql://localhost:3306/smart_clinic
 spring.datasource.username=${DB_USERNAME}
 spring.datasource.password=${DB_PASSWORD}
@@ -183,7 +183,7 @@ spring.datasource.password=${DB_PASSWORD}
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 
-# MongoDB Configuration
+## MongoDB Configuration
 spring.data.mongodb.uri=${MONGODB_URI}
 
 
