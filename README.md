@@ -1,7 +1,7 @@
 # Smart Clinic Managemenrt System
 
-##
-🏥 Smart Clinic Management System
+
+🏥 ## Smart Clinic Management System
 
 A Java-based Smart Clinic Management System designed to simplify clinic operations, manage patient records, coordinate doctor appointments, and organize healthcare-related information using relational and NoSQL databases.
 
